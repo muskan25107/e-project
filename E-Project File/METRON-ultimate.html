@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>METRON° | Precision Unit Converter</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/style.css">
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="#" data-section="home">METRON<span class="deg">°</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navCol">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navCol">
+      <ul class="navbar-nav ms-auto gap-1" id="navLinks">
+        <li class="nav-item"><a class="nav-link active-link" href="#" data-section="home"><i class="fa-solid fa-house me-1"></i>Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-section="length"><i class="fa-solid fa-ruler me-1"></i>Length</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-section="area"><i class="fa-solid fa-square me-1"></i>Area</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-section="volume"><i class="fa-solid fa-cube me-1"></i>Volume</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-section="mass"><i class="fa-solid fa-weight-scale me-1"></i>Mass</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-section="temperature"><i class="fa-solid fa-temperature-half me-1"></i>Temp</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-section="currency"><i class="fa-solid fa-coins me-1"></i>Currency</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-section="chart"><i class="fa-solid fa-table me-1"></i>Chart</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-section="history"><i class="fa-solid fa-clock-rotate-left me-1"></i>History</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-section="articles"><i class="fa-solid fa-newspaper me-1"></i>Articles</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-section="faq"><i class="fa-solid fa-circle-question me-1"></i>FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main id="mainContent">
+
+<!-- ════ HOME ════════════════════════════════ -->
+<section class="content-section active-section" id="section-home">
+  <div class="hero">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <div class="hero-badge">Precision Measurement Tool</div>
+          <h1 class="hero-title">Measure the World<br>with <span class="gold">Precision.</span></h1>
+          <p class="hero-sub">The ultimate unit converter — length, area, volume, mass, temperature & currency. Accurate results, elegant design, built for students and engineers.</p>
+          <div class="d-flex gap-3 flex-wrap">
+            <a href="#" class="btn-gold" data-section="length"><i class="fa-solid fa-bolt me-2"></i>Start Converting</a>
+            <a href="#" class="btn-ghost" data-section="chart"><i class="fa-solid fa-table-list me-2"></i>View Charts</a>
+          </div>
+        </div>
+        <div class="col-lg-5 text-center mt-5 mt-lg-0">
+          <i class="fa-solid fa-scale-balanced hero-icon"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-item"><div class="stat-num">6+</div><div class="stat-label">Categories</div></div>
+    <div class="stat-item"><div class="stat-num">60+</div><div class="stat-label">Unit Types</div></div>
+    <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Accurate</div></div>
+    <div class="stat-item"><div class="stat-num">Free</div><div class="stat-label">Always</div></div>
+    <div class="stat-item"><div class="stat-num">−40°</div><div class="stat-label">C = F Point</div></div>
+  </div>
+
+  <!-- TOOL GRID -->
+  <div class="container py-5">
+    <div class="section-header">
+      <h2>All <em>Conversion</em> Tools</h2>
+      <div class="gold-sep"></div>
+      <p>Select any converter to get started instantly</p>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-md-4 col-lg-3"><div class="tool-card" onclick="navigateTo('length')"><i class="fa-solid fa-ruler fa-2x"></i><h5>Length</h5><small>Inches, Feet, Meters, Miles…</small></div></div>
+      <div class="col-6 col-md-4 col-lg-3"><div class="tool-card" onclick="navigateTo('area')"><i class="fa-solid fa-vector-square fa-2x"></i><h5>Area</h5><small>Sq Ft, Acres, Hectares…</small></div></div>
+      <div class="col-6 col-md-4 col-lg-3"><div class="tool-card" onclick="navigateTo('volume')"><i class="fa-solid fa-cube fa-2x"></i><h5>Volume</h5><small>Gallons, Liters, Cubic Ft…</small></div></div>
+      <div class="col-6 col-md-4 col-lg-3"><div class="tool-card" onclick="navigateTo('mass')"><i class="fa-solid fa-weight-hanging fa-2x"></i><h5>Mass</h5><small>Ounces, Pounds, Kg…</small></div></div>
+      <div class="col-6 col-md-4 col-lg-3"><div class="tool-card" onclick="navigateTo('temperature')"><i class="fa-solid fa-temperature-half fa-2x"></i><h5>Temperature</h5><small>Celsius, Fahrenheit, Kelvin</small></div></div>
+      <div class="col-6 col-md-4 col-lg-3"><div class="tool-card" onclick="navigateTo('currency')"><i class="fa-solid fa-coins fa-2x"></i><h5>Currency</h5><small>USD, EUR, PKR, GBP…</small></div></div>
+      <div class="col-6 col-md-4 col-lg-3"><div class="tool-card" onclick="navigateTo('chart')"><i class="fa-solid fa-table fa-2x"></i><h5>Chart</h5><small>All conversion factors</small></div></div>
+      <div class="col-6 col-md-4 col-lg-3"><div class="tool-card" onclick="navigateTo('faq')"><i class="fa-solid fa-circle-question fa-2x"></i><h5>FAQ</h5><small>Common questions answered</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ LENGTH ═══════════════════════════════ -->
+<section class="content-section" id="section-length">
+  <div class="container py-5">
+    <div class="section-header">
+      <h2><i class="fa-solid fa-ruler me-3" style="color:var(--g)"></i>Length <em>Converter</em></h2>
+      <div class="gold-sep"></div>
+      <p>Convert between inches, feet, yards, miles, millimeters, meters, kilometers</p>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <div class="card-luxe">
+          <div class="card-head"><i class="fa-solid fa-ruler me-2"></i>Enter Length Details</div>
+          <div class="card-body-luxe">
+            <div class="row g-3 align-items-end">
+              <div class="col-md-5">
+                <label>Convert From</label>
+                <select id="lenFrom" class="form-select-luxe">
+                  <option value="inches">Inches</option>
+                  <option value="feet">Feet</option>
+                  <option value="yards">Yards</option>
+                  <option value="miles">Miles</option>
+                  <option value="mm">Millimeters</option>
+                  <option value="cm">Centimeters</option>
+                  <option value="meters">Meters</option>
+                  <option value="km">Kilometers</option>
+                </select>
+              </div>
+              <div class="col-md-2 swap-wrap">
+                <button class="btn-swap" onclick="swap('lenFrom','lenTo')" title="Swap"><i class="fa-solid fa-right-left"></i></button>
+              </div>
+              <div class="col-md-5">
+                <label>Convert To</label>
+                <select id="lenTo" class="form-select-luxe">
+                  <option value="inches">Inches</option>
+                  <option value="feet">Feet</option>
+                  <option value="yards">Yards</option>
+                  <option value="miles">Miles</option>
+                  <option value="mm" selected>Millimeters</option>
+                  <option value="cm">Centimeters</option>
+                  <option value="meters">Meters</option>
+                  <option value="km">Kilometers</option>
+                </select>
+              </div>
+            </div>
+            <div class="mt-3">
+              <label>Value to Convert</label>
+              <input type="number" id="lenVal" class="form-control-luxe" placeholder="Enter value…" step="any">
+            </div>
+            <button class="btn-convert" onclick="convertLength()"><i class="fa-solid fa-rotate me-2"></i>Convert Length</button>
+            <div class="result-box" id="lenResult">Result will appear here…</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ AREA ════════════════════════════════ -->
+<section class="content-section" id="section-area">
+  <div class="container py-5">
+    <div class="section-header">
+      <h2><i class="fa-solid fa-vector-square me-3" style="color:var(--g)"></i>Area <em>Converter</em></h2>
+      <div class="gold-sep"></div>
+      <p>Convert square inches, feet, yards, acres, miles, millimeters, meters, hectares, kilometers</p>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <div class="card-luxe">
+          <div class="card-head"><i class="fa-solid fa-vector-square me-2"></i>Enter Area Details</div>
+          <div class="card-body-luxe">
+            <div class="row g-3 align-items-end">
+              <div class="col-md-5">
+                <label>Convert From</label>
+                <select id="areaFrom" class="form-select-luxe">
+                  <option value="sqInches">Square Inches</option>
+                  <option value="sqFeet">Square Feet</option>
+                  <option value="sqYards">Square Yards</option>
+                  <option value="acres">Acres</option>
+                  <option value="sqMiles">Square Miles</option>
+                  <option value="sqMM">Square Millimeters</option>
+                  <option value="sqMeters">Square Meters</option>
+                  <option value="hectares">Hectares</option>
+                  <option value="sqKM">Square Kilometers</option>
+                </select>
+              </div>
+              <div class="col-md-2 swap-wrap">
+                <button class="btn-swap" onclick="swap('areaFrom','areaTo')"><i class="fa-solid fa-right-left"></i></button>
+              </div>
+              <div class="col-md-5">
+                <label>Convert To</label>
+                <select id="areaTo" class="form-select-luxe">
+                  <option value="sqInches">Square Inches</option>
+                  <option value="sqFeet">Square Feet</option>
+                  <option value="sqYards">Square Yards</option>
+                  <option value="acres">Acres</option>
+                  <option value="sqMiles">Square Miles</option>
+                  <option value="sqMM">Square Millimeters</option>
+                  <option value="sqMeters" selected>Square Meters</option>
+                  <option value="hectares">Hectares</option>
+                  <option value="sqKM">Square Kilometers</option>
+                </select>
+              </div>
+            </div>
+            <div class="mt-3">
+              <label>Value to Convert</label>
+              <input type="number" id="areaVal" class="form-control-luxe" placeholder="Enter value…" step="any">
+            </div>
+            <button class="btn-convert" onclick="convertArea()"><i class="fa-solid fa-rotate me-2"></i>Convert Area</button>
+            <div class="result-box" id="areaResult">Result will appear here…</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ VOLUME ══════════════════════════════ -->
+<section class="content-section" id="section-volume">
+  <div class="container py-5">
+    <div class="section-header">
+      <h2><i class="fa-solid fa-cube me-3" style="color:var(--g)"></i>Volume <em>Converter</em></h2>
+      <div class="gold-sep"></div>
+      <p>Convert fluid ounces, gallons, cubic feet, cubic yards, milliliters, liters, cubic meters</p>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <div class="card-luxe">
+          <div class="card-head"><i class="fa-solid fa-cube me-2"></i>Enter Volume Details</div>
+          <div class="card-body-luxe">
+            <div class="row g-3 align-items-end">
+              <div class="col-md-5">
+                <label>Convert From</label>
+                <select id="volFrom" class="form-select-luxe">
+                  <option value="flOz">Fluid Ounces</option>
+                  <option value="cups">Cups</option>
+                  <option value="pints">Pints</option>
+                  <option value="quarts">Quarts</option>
+                  <option value="gallons">Gallons</option>
+                  <option value="ml">Milliliters</option>
+                  <option value="liters">Liters</option>
+                  <option value="cubicFt">Cubic Feet</option>
+                  <option value="cubicYd">Cubic Yards</option>
+                  <option value="cubicM">Cubic Meters</option>
+                </select>
+              </div>
+              <div class="col-md-2 swap-wrap">
+                <button class="btn-swap" onclick="swap('volFrom','volTo')"><i class="fa-solid fa-right-left"></i></button>
+              </div>
+              <div class="col-md-5">
+                <label>Convert To</label>
+                <select id="volTo" class="form-select-luxe">
+                  <option value="flOz">Fluid Ounces</option>
+                  <option value="cups">Cups</option>
+                  <option value="pints">Pints</option>
+                  <option value="quarts">Quarts</option>
+                  <option value="gallons">Gallons</option>
+                  <option value="ml">Milliliters</option>
+                  <option value="liters" selected>Liters</option>
+                  <option value="cubicFt">Cubic Feet</option>
+                  <option value="cubicYd">Cubic Yards</option>
+                  <option value="cubicM">Cubic Meters</option>
+                </select>
+              </div>
+            </div>
+            <div class="mt-3">
+              <label>Value to Convert</label>
+              <input type="number" id="volVal" class="form-control-luxe" placeholder="Enter value…" step="any">
+            </div>
+            <button class="btn-convert" onclick="convertVolume()"><i class="fa-solid fa-rotate me-2"></i>Convert Volume</button>
+            <div class="result-box" id="volResult">Result will appear here…</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ MASS ════════════════════════════════ -->
+<section class="content-section" id="section-mass">
+  <div class="container py-5">
+    <div class="section-header">
+      <h2><i class="fa-solid fa-weight-scale me-3" style="color:var(--g)"></i>Mass <em>Converter</em></h2>
+      <div class="gold-sep"></div>
+      <p>Convert ounces, pounds, short tons, grams, kilograms, metric tons</p>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <div class="card-luxe">
+          <div class="card-head"><i class="fa-solid fa-weight-scale me-2"></i>Enter Mass Details</div>
+          <div class="card-body-luxe">
+            <div class="row g-3 align-items-end">
+              <div class="col-md-5">
+                <label>Convert From</label>
+                <select id="massFrom" class="form-select-luxe">
+                  <option value="mg">Milligrams</option>
+                  <option value="grams">Grams</option>
+                  <option value="kg">Kilograms</option>
+                  <option value="metricTon">Metric Tons</option>
+                  <option value="ounces">Ounces</option>
+                  <option value="pounds">Pounds</option>
+                  <option value="shortTon">Short Tons</option>
+                  <option value="longTon">Long Tons</option>
+                </select>
+              </div>
+              <div class="col-md-2 swap-wrap">
+                <button class="btn-swap" onclick="swap('massFrom','massTo')"><i class="fa-solid fa-right-left"></i></button>
+              </div>
+              <div class="col-md-5">
+                <label>Convert To</label>
+                <select id="massTo" class="form-select-luxe">
+                  <option value="mg">Milligrams</option>
+                  <option value="grams">Grams</option>
+                  <option value="kg" selected>Kilograms</option>
+                  <option value="metricTon">Metric Tons</option>
+                  <option value="ounces">Ounces</option>
+                  <option value="pounds">Pounds</option>
+                  <option value="shortTon">Short Tons</option>
+                  <option value="longTon">Long Tons</option>
+                </select>
+              </div>
+            </div>
+            <div class="mt-3">
+              <label>Value to Convert</label>
+              <input type="number" id="massVal" class="form-control-luxe" placeholder="Enter value…" step="any">
+            </div>
+            <button class="btn-convert" onclick="convertMass()"><i class="fa-solid fa-rotate me-2"></i>Convert Mass</button>
+            <div class="result-box" id="massResult">Result will appear here…</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ TEMPERATURE ════════════════════════ -->
+<section class="content-section" id="section-temperature">
+  <div class="container py-5">
+    <div class="section-header">
+      <h2><i class="fa-solid fa-temperature-half me-3" style="color:var(--g)"></i>Temperature <em>Converter</em></h2>
+      <div class="gold-sep"></div>
+      <p>Convert between Celsius, Fahrenheit, and Kelvin</p>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <div class="card-luxe">
+          <div class="card-head"><i class="fa-solid fa-temperature-half me-2"></i>Enter Temperature Details</div>
+          <div class="card-body-luxe">
+            <div class="row g-3 align-items-end">
+              <div class="col-md-5">
+                <label>Convert From</label>
+                <select id="tempFrom" class="form-select-luxe">
+                  <option value="C">Celsius (°C)</option>
+                  <option value="F">Fahrenheit (°F)</option>
+                  <option value="K">Kelvin (K)</option>
+                </select>
+              </div>
+              <div class="col-md-2 swap-wrap">
+                <button class="btn-swap" onclick="swap('tempFrom','tempTo')"><i class="fa-solid fa-right-left"></i></button>
+              </div>
+              <div class="col-md-5">
+                <label>Convert To</label>
+                <select id="tempTo" class="form-select-luxe">
+                  <option value="C">Celsius (°C)</option>
+                  <option value="F" selected>Fahrenheit (°F)</option>
+                  <option value="K">Kelvin (K)</option>
+                </select>
+              </div>
+            </div>
+            <div class="mt-3">
+              <label>Temperature Value</label>
+              <input type="number" id="tempVal" class="form-control-luxe" placeholder="Enter temperature…" step="any">
+            </div>
+            <button class="btn-convert" onclick="convertTemp()"><i class="fa-solid fa-rotate me-2"></i>Convert Temperature</button>
+            <div class="result-box" id="tempResult">Result will appear here…</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ CURRENCY ════════════════════════════ -->
+<section class="content-section" id="section-currency">
+  <div class="container py-5">
+    <div class="section-header">
+      <h2><i class="fa-solid fa-coins me-3" style="color:var(--g)"></i>Currency <em>Converter</em></h2>
+      <div class="gold-sep"></div>
+      <p>Convert between major world currencies with approximate reference rates</p>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <div class="card-luxe">
+          <div class="card-head"><i class="fa-solid fa-coins me-2"></i>Enter Currency Details</div>
+          <div class="card-body-luxe">
+            <div class="row g-3 align-items-end">
+              <div class="col-md-5">
+                <label>Convert From</label>
+                <select id="curFrom" class="form-select-luxe">
+                  <option value="USD">USD — US Dollar</option>
+                  <option value="EUR">EUR — Euro</option>
+                  <option value="GBP">GBP — British Pound</option>
+                  <option value="PKR">PKR — Pakistani Rupee</option>
+                  <option value="INR">INR — Indian Rupee</option>
+                  <option value="SAR">SAR — Saudi Riyal</option>
+                  <option value="AED">AED — UAE Dirham</option>
+                  <option value="JPY">JPY — Japanese Yen</option>
+                  <option value="CAD">CAD — Canadian Dollar</option>
+                  <option value="AUD">AUD — Australian Dollar</option>
+                </select>
+              </div>
+              <div class="col-md-2 swap-wrap">
+                <button class="btn-swap" onclick="swap('curFrom','curTo')"><i class="fa-solid fa-right-left"></i></button>
+              </div>
+              <div class="col-md-5">
+                <label>Convert To</label>
+                <select id="curTo" class="form-select-luxe">
+                  <option value="USD">USD — US Dollar</option>
+                  <option value="EUR">EUR — Euro</option>
+                  <option value="GBP">GBP — British Pound</option>
+                  <option value="PKR" selected>PKR — Pakistani Rupee</option>
+                  <option value="INR">INR — Indian Rupee</option>
+                  <option value="SAR">SAR — Saudi Riyal</option>
+                  <option value="AED">AED — UAE Dirham</option>
+                  <option value="JPY">JPY — Japanese Yen</option>
+                  <option value="CAD">CAD — Canadian Dollar</option>
+                  <option value="AUD">AUD — Australian Dollar</option>
+                </select>
+              </div>
+            </div>
+            <div class="mt-3">
+              <label>Amount</label>
+              <input type="number" id="curVal" class="form-control-luxe" placeholder="Enter amount…" step="any">
+            </div>
+            <button class="btn-convert" onclick="convertCurrency()"><i class="fa-solid fa-rotate me-2"></i>Convert Currency</button>
+            <div class="result-box" id="curResult">Result will appear here…</div>
+            <p style="font-size:0.72rem;color:var(--dim);text-align:center;margin-top:12px;font-style:italic">* Approximate reference rates for educational use. Verify with a live source for transactions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ CHART ════════════════════════════════ -->
+<section class="content-section" id="section-chart">
+  <div class="container py-5">
+    <div class="section-header">
+      <h2><i class="fa-solid fa-table me-3" style="color:var(--g)"></i>Conversion <em>Charts</em></h2>
+      <div class="gold-sep"></div>
+      <p>All multiplication factors and formulas at a glance</p>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:16px;overflow:hidden">
+      <div class="chart-section-head"><i class="fa-solid fa-ruler me-2"></i>Length</div>
+      <div class="table-responsive"><table class="table-luxe"><thead><tr><th>From</th><th>To</th><th>Multiply By</th></tr></thead><tbody>
+        <tr><td>Inches</td><td>Millimeters</td><td class="factor">× 25.4</td></tr>
+        <tr><td>Feet</td><td>Meters</td><td class="factor">× 0.3048</td></tr>
+        <tr><td>Yards</td><td>Meters</td><td class="factor">× 0.9144</td></tr>
+        <tr><td>Miles</td><td>Kilometers</td><td class="factor">× 1.60934</td></tr>
+      </tbody></table></div>
+      <div class="chart-section-head"><i class="fa-solid fa-vector-square me-2"></i>Area</div>
+      <div class="table-responsive"><table class="table-luxe"><thead><tr><th>From</th><th>To</th><th>Multiply By</th></tr></thead><tbody>
+        <tr><td>Square Inches</td><td>Square Millimeters</td><td class="factor">× 645.16</td></tr>
+        <tr><td>Square Feet</td><td>Square Meters</td><td class="factor">× 0.0929</td></tr>
+        <tr><td>Square Yards</td><td>Square Meters</td><td class="factor">× 0.8361</td></tr>
+        <tr><td>Acres</td><td>Hectares</td><td class="factor">× 0.4047</td></tr>
+        <tr><td>Square Miles</td><td>Square Kilometers</td><td class="factor">× 2.59</td></tr>
+      </tbody></table></div>
+      <div class="chart-section-head"><i class="fa-solid fa-cube me-2"></i>Volume</div>
+      <div class="table-responsive"><table class="table-luxe"><thead><tr><th>From</th><th>To</th><th>Multiply By</th></tr></thead><tbody>
+        <tr><td>Fluid Ounces</td><td>Milliliters</td><td class="factor">× 29.57</td></tr>
+        <tr><td>Gallons</td><td>Liters</td><td class="factor">× 3.785</td></tr>
+        <tr><td>Cubic Feet</td><td>Cubic Meters</td><td class="factor">× 0.0283</td></tr>
+        <tr><td>Cubic Yards</td><td>Cubic Meters</td><td class="factor">× 0.7646</td></tr>
+      </tbody></table></div>
+      <div class="chart-section-head"><i class="fa-solid fa-weight-scale me-2"></i>Mass</div>
+      <div class="table-responsive"><table class="table-luxe"><thead><tr><th>From</th><th>To</th><th>Multiply By</th></tr></thead><tbody>
+        <tr><td>Ounces</td><td>Grams</td><td class="factor">× 28.35</td></tr>
+        <tr><td>Pounds</td><td>Kilograms</td><td class="factor">× 0.4536</td></tr>
+        <tr><td>Short Tons</td><td>Metric Tons</td><td class="factor">× 0.907</td></tr>
+        <tr><td>Long Tons</td><td>Kilograms</td><td class="factor">× 1016.05</td></tr>
+      </tbody></table></div>
+      <div class="chart-section-head"><i class="fa-solid fa-temperature-half me-2"></i>Temperature Formulas</div>
+      <div class="table-responsive"><table class="table-luxe"><thead><tr><th>Conversion</th><th>Formula</th></tr></thead><tbody>
+        <tr><td>°F → °C</td><td class="factor">C = (F − 32) × 5 / 9</td></tr>
+        <tr><td>°C → °F</td><td class="factor">F = (C × 9 / 5) + 32</td></tr>
+        <tr><td>°C → K</td><td class="factor">K = C + 273.15</td></tr>
+        <tr><td>K → °C</td><td class="factor">C = K − 273.15</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ HISTORY ══════════════════════════════ -->
+<section class="content-section" id="section-history">
+  <div class="container py-5">
+    <div class="section-header">
+      <h2><i class="fa-solid fa-clock-rotate-left me-3" style="color:var(--g)"></i>History of <em>Measurement</em></h2>
+      <div class="gold-sep"></div>
+      <p>How humanity standardized the way we measure the world</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6"><div class="card-luxe"><div class="card-head"><i class="fa-solid fa-ruler me-2"></i>The Meter</div><div class="card-body-luxe"><p>Introduced in France during the French Revolution in 1791. Originally defined as one ten-millionth of the distance from the equator to the North Pole along a meridian. Today it is defined by the speed of light — the standard SI unit for length worldwide.</p></div></div></div>
+      <div class="col-md-6"><div class="card-luxe"><div class="card-head"><i class="fa-solid fa-weight-scale me-2"></i>The Kilogram</div><div class="card-body-luxe"><p>The SI base unit of mass, originally defined in 1795 as the mass of one liter of water. In 2019, it was redefined using the Planck constant, making it universally stable and no longer dependent on a physical artifact.</p></div></div></div>
+      <div class="col-md-6"><div class="card-luxe"><div class="card-head"><i class="fa-solid fa-temperature-low me-2"></i>Celsius Scale</div><div class="card-body-luxe"><p>Created by Swedish astronomer Anders Celsius in 1742. The original scale placed 0° at boiling and 100° at freezing — later reversed by Carolus Linnaeus. Now the standard temperature scale in most countries and in science globally.</p></div></div></div>
+      <div class="col-md-6"><div class="card-luxe"><div class="card-head"><i class="fa-solid fa-temperature-high me-2"></i>Fahrenheit Scale</div><div class="card-body-luxe"><p>Developed by Daniel Gabriel Fahrenheit in 1724. Used a brine solution for 0° and body temperature for 96°. Still the standard in the United States for everyday temperature measurement. 32°F = 0°C (freezing), 212°F = 100°C (boiling).</p></div></div></div>
+      <div class="col-md-6"><div class="card-luxe"><div class="card-head"><i class="fa-solid fa-arrows-left-right me-2"></i>The Inch</div><div class="card-body-luxe"><p>An ancient Imperial unit historically based on the width of a human thumb. Standardized internationally in 1959 as exactly 25.4 millimeters through the International Yard and Pound Agreement between the US, UK, Canada, Australia, New Zealand, and South Africa.</p></div></div></div>
+      <div class="col-md-6"><div class="card-luxe"><div class="card-head"><i class="fa-solid fa-globe me-2"></i>The SI System</div><div class="card-body-luxe"><p>The International System of Units (SI) was formally established in 1960. It defines 7 base units: <strong style="color:var(--g)">meter</strong> (length), <strong style="color:var(--g)">kilogram</strong> (mass), <strong style="color:var(--g)">second</strong> (time), <strong style="color:var(--g)">ampere</strong> (current), <strong style="color:var(--g)">kelvin</strong> (temperature), <strong style="color:var(--g)">mole</strong> (substance), and <strong style="color:var(--g)">candela</strong> (light). Used by virtually every country on Earth.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ ARTICLES ═════════════════════════════ -->
+<section class="content-section" id="section-articles">
+  <div class="container py-5">
+    <div class="section-header">
+      <h2><i class="fa-solid fa-newspaper me-3" style="color:var(--g)"></i>Educational <em>Articles</em></h2>
+      <div class="gold-sep"></div>
+      <p>Deepen your understanding of measurement systems worldwide</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6">
+        <div class="article-card">
+          <div class="article-card-head"><i class="fa-solid fa-globe me-2"></i>The SI System</div>
+          <div class="article-card-body">
+            <p>The <strong>International System of Units (SI)</strong> is the modern form of the metric system and the world's most widely used measurement framework.</p>
+            <p>It defines 7 base units covering length, mass, time, electric current, temperature, amount of substance, and luminous intensity. All other units derive from these 7.</p>
+            <p>Adopted globally, SI ensures consistency in scientific research, engineering, medicine, and international trade. Even the USA uses SI in science and military contexts.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="article-card">
+          <div class="article-card-head"><i class="fa-solid fa-scale-balanced me-2"></i>The Metric System</div>
+          <div class="article-card-body">
+            <p>The <strong>Metric System</strong> is a decimal-based system of measurement that makes conversions simple — just move the decimal point.</p>
+            <p>Key base units include:</p>
+            <ul>
+              <li><strong>Meter</strong> — length</li>
+              <li><strong>Kilogram</strong> — mass</li>
+              <li><strong>Liter</strong> — volume (1 L = 1000 cm³)</li>
+              <li><strong>Celsius</strong> — temperature</li>
+            </ul>
+            <p>Used by 95% of the world's population for everyday life. Its simplicity is why scientists worldwide prefer it.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="article-card">
+          <div class="article-card-head"><i class="fa-solid fa-flag-usa me-2"></i>Traditional U.S. Units</div>
+          <div class="article-card-body">
+            <p>The <strong>U.S. Customary System</strong>, derived from British Imperial units, remains the primary system used in the United States for everyday life.</p>
+            <p>Key units include:</p>
+            <ul>
+              <li><strong>Inches / Feet / Yards</strong> — length</li>
+              <li><strong>Miles</strong> — long distance (5,280 ft)</li>
+              <li><strong>Pounds / Ounces</strong> — mass</li>
+              <li><strong>Gallons / Fluid Ounces</strong> — volume</li>
+              <li><strong>Fahrenheit</strong> — temperature</li>
+            </ul>
+            <p>While most nations use metric, the US retains these units for everyday commerce and culture.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FAQ ══════════════════════════════════ -->
+<section class="content-section" id="section-faq">
+  <div class="container py-5">
+    <div class="section-header">
+      <h2><i class="fa-solid fa-circle-question me-3" style="color:var(--g)"></i>Frequently <em>Asked</em></h2>
+      <div class="gold-sep"></div>
+      <p>Quick answers to common measurement questions</p>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="accordion accordion-luxe" id="faqAccordion">
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">Q1: How do I enter numbers in Scientific Notation?</button></h2>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Use the standard <code>e</code> notation. Type <code>1.5e3</code> for 1,500 or <code>2.5e-4</code> for 0.00025. Most browsers accept this directly in number input fields. For example, <code>1.5e3</code> = <strong>1500</strong> and <code>9.8e-3</code> = <strong>0.0098</strong>.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">Q2: What is a knot?</button></h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">A <strong>knot</strong> is a unit of speed used in maritime and aviation navigation. <strong>1 knot = 1 nautical mile per hour ≈ 1.852 km/h ≈ 1.151 mph</strong>. It is the international standard for ship and aircraft speeds globally.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">Q3: What is a nautical mile?</button></h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">A <strong>nautical mile</strong> equals exactly <strong>1,852 meters</strong> (≈ 1.151 statute miles). It is based on the Earth's circumference — 1 nautical mile equals 1 arc-minute of latitude. Used as the standard unit of distance in marine and air navigation worldwide.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">Q4: Difference between Long Ton, Short Ton, and Metric Ton?</button></h2>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                <ul>
+                  <li><strong>Long Ton</strong> (UK) = 2,240 lbs = 1,016.05 kg</li>
+                  <li><strong>Short Ton</strong> (USA) = 2,000 lbs = 907.18 kg</li>
+                  <li><strong>Metric Ton</strong> (International) = 1,000 kg = 2,204.62 lbs</li>
+                </ul>
+                Always specify which ton you mean in international contexts to avoid costly errors in commerce and engineering.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">Q5: At what temperature are Celsius and Fahrenheit equal?</button></h2>
+            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">They are equal at exactly <strong>−40°</strong>. That is, <strong>−40°C = −40°F</strong>. You can verify: F = (−40 × 9/5) + 32 = −72 + 32 = −40°F. Try it in the Temperature Converter above!</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">Q6: Are the currency rates real-time?</button></h2>
+            <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">No — the currency converter uses <strong>approximate reference rates</strong> for educational purposes only. For real financial transactions, always verify with a live source such as your bank, a licensed exchange platform, or a financial data provider. Rates fluctuate daily.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ════ FOOTER ═══════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="footer-logo">METRON<span class="deg">°</span></div>
+        <p style="font-size:0.88rem;color:var(--muted);font-weight:300;line-height:1.75">Your trusted all-in-one precision measurement platform. Accurate, fast, and elegantly designed for students and engineers.</p>
+      </div>
+      <div class="col-md-4">
+        <h5>Converters</h5>
+        <a href="#" data-section="length">Length Converter</a>
+        <a href="#" data-section="area">Area Converter</a>
+        <a href="#" data-section="volume">Volume Converter</a>
+        <a href="#" data-section="mass">Mass Converter</a>
+        <a href="#" data-section="temperature">Temperature Converter</a>
+        <a href="#" data-section="currency">Currency Converter</a>
+      </div>
+      <div class="col-md-4">
+        <h5>Resources</h5>
+        <a href="#" data-section="chart">Conversion Chart</a>
+        <a href="#" data-section="history">History of Units</a>
+        <a href="#" data-section="articles">Educational Articles</a>
+        <a href="#" data-section="faq">FAQ</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 METRON° — Precision in Every Unit. Educational Project.</p>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop"><i class="fa-solid fa-chevron-up"></i></button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="./js/index.js"></script>
+</body>
+</html>
